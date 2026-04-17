@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="w-full h-full p-10 text-white">
+        <a class="text-blue-300" href="/">Back to Homes</a>
+
+        <h1 class="text-3xl font-bold mt-4 mb-8">All users</h1>
+        <div class="users flex flex-wrap gap-4">
+        <% if (users.length>0){ %>
+            <% users.forEach(user=> { %>
+                <div class="user w-72 p-4 bg-gray-800 rounded-lg  ">
+                <div class="w-full h-72 rounded-lg bg-gray-700 overflow-hidden">
+                    <img src="<%= user.image %>" alt="">
+                </div>
+                <h3 class="text-xl mt-3"> <%= user.name %></h3>
+                <h5 class="text-gray-200"><%= user.email %></h5>
+
+                <div class="flex gap-3 mt-10">
+                    <a class="text-gray-300" href="/edit/<%= user._id %>">Edit User</a>
+                    <a class="text-red-300" href=" /delete/<%= user._id %>">Delete User</a>
+                </div>
+                </div>
+            <% }) %>
+        <% }else{ %>  
+            <p> no users yet </p> 
+           
+        <% } %>    
+            
+        </div>
+    </div>
+</body>
+</html>
